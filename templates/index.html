@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CrowdGuard AI — Real-Time Crowd Behavior Analysis & Early Hazard Prediction System</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-[#060b17] text-slate-100 min-h-screen flex flex-col font-sans selection:bg-blue-600 selection:text-white">
+
+  <!-- ── Top Global Header ───────────────────────────────────── -->
+  <header class="bg-[#08111f] border-b border-[#142238] px-6 py-2.5 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-40">
+    <!-- Left: Brand & Research Subtitle -->
+    <div class="flex items-center space-x-3.5">
+      <!-- CrowdGuard Logo Icon (Exact replica from reference) -->
+      <div class="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center shrink-0 shadow-lg shadow-blue-900/30">
+        <img src="/static/img/logo.png" alt="CrowdGuard AI Logo" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<div class=\'w-11 h-11 rounded-full bg-blue-600/30 border border-blue-500/40 flex items-center justify-center text-blue-400\'>👥</div>'" />
+      </div>
+      <div>
+        <h1 class="text-xl font-bold tracking-tight text-white leading-tight">
+          CrowdGuard AI
+        </h1>
+        <p class="text-xs text-[#8c9bb4] font-normal leading-tight mt-0.5">
+          Real-Time AI-Based Crowd Behavior Analysis<br>&amp; Early Hazard Prediction System
+        </p>
+      </div>
+    </div>
+
+    <!-- Right: Calendar, Time, User Profile & Tagline -->
+    <div class="flex flex-col items-end gap-1">
+      <div class="flex items-center space-x-5">
+        <!-- Date & Live Clock -->
+        <div class="flex items-center space-x-4 text-xs text-[#c8d4e6]">
+          <div class="flex items-center space-x-1.5">
+            <!-- Calendar Icon -->
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            <span id="live-date">Wed, 10 Sep 2025</span>
+          </div>
+          <div class="flex items-center space-x-1.5">
+            <!-- Clock Icon -->
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span id="live-time" class="text-white font-medium">03:24:17 PM</span>
+          </div>
+        </div>
+
+        <!-- User Profile Dropdown -->
+        <div class="flex items-center space-x-2 pl-3 border-l border-slate-700/60 cursor-pointer group">
+          <div class="w-7 h-7 rounded-full bg-slate-700 border border-slate-600 flex items-center justify-center text-slate-300">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+          </div>
+          <div class="text-left text-xs leading-tight">
+            <div class="font-semibold text-white group-hover:text-blue-400 transition">Tanay Singh</div>
+            <div class="text-[10px] text-slate-400">Admin</div>
+          </div>
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+      </div>
+
+      <!-- Tagline -->
+      <div class="text-xs italic text-[#29b6f6] tracking-wide font-sans">
+        &ldquo;Safer Crowds, Brighter Tomorrows&rdquo;&#10022;
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Main App Layout: Sidebar + Dashboard Content ──────────── -->
+  <div class="flex-1 flex overflow-hidden">
+
+    <!-- Left Navigation Sidebar (Width ~215px) -->
+    <aside class="w-52 bg-[#07101c] border-r border-[#142238] flex flex-col justify-between p-3.5 shrink-0 hidden md:flex">
+      <nav class="space-y-1">
+        <a href="#" class="side-item active">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+          Dashboard
+        </a>
+        <a href="#video-feed-section" class="side-item">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"/></svg>
+          Live Monitoring
+        </a>
+        <a href="#analytics-section" class="side-item">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/></svg>
+          Analytics
+        </a>
+        <a href="#alerts-section" class="side-item justify-between">
+          <div class="flex items-center gap-3">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"/></svg>
+            Alerts
+          </div>
+          <span id="alerts-badge" class="w-5 h-5 rounded-full text-[11px] font-bold bg-[#e53935] text-white flex items-center justify-center">3</span>
+        </a>
+        <button id="btn-open-cams" class="side-item w-full text-left">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"/></svg>
+          Camera Management
+        </button>
+        <a href="/api/alerts/export" class="side-item">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A1 1 0 0111.293 2.707l4.707 4.707A1 1 0 0116.293 8V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"/></svg>
+          Reports
+        </a>
+        <button id="btn-open-settings" class="side-item w-full text-left">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg>
+          Settings
+        </button>
+      </nav>
+
+      <!-- Bottom City Skyline Graphic -->
+      <div class="pt-4 text-center space-y-1.5">
+        <div class="w-full h-20 rounded-lg overflow-hidden flex items-center justify-center opacity-85">
+          <img src="/static/img/skyline.png" class="w-full h-full object-cover" alt="Skyline" />
+        </div>
+        <div class="text-xs font-bold text-white">Smart Surveillance</div>
+        <div class="text-[11px] text-[#7e92b0]">Safer Communities</div>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Content Area -->
+    <main class="flex-1 overflow-y-auto p-4 space-y-3.5">
+
+      <!-- ── Top Section: Live CCTV Feed (Left) + 4 Hero KPI Cards (Right) ─ -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5" id="video-feed-section">
+
+        <!-- Live CCTV Feed - Main Entrance (7 Cols) -->
+        <div class="lg:col-span-7 cg-box overflow-hidden flex flex-col justify-between">
+          <!-- Card Header Bar -->
+          <div class="px-4 py-2.5 flex items-center justify-between border-b border-[#16253e]">
+            <h2 id="cam-display-title" class="text-sm font-semibold text-white tracking-wide">
+              Live CCTV Feed - Main Entrance
+            </h2>
+            <div class="flex items-center space-x-3.5">
+              <span class="flex items-center gap-1.5 text-xs font-semibold text-[#10b981]">
+                <span class="live-dot"></span> LIVE
+              </span>
+              <!-- Fullscreen Button -->
+              <button id="btn-fullscreen" class="text-slate-400 hover:text-white transition" title="Fullscreen">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Video Monitor Screen -->
+          <div id="video-wrapper" class="relative w-full aspect-[644/300] bg-black flex items-center justify-center overflow-hidden">
+            <img
+              id="video-stream"
+              src="/video_feed"
+              alt="Live CCTV Monitor"
+              class="w-full h-full object-cover"
+              onerror="this.src='/static/img/cctv_sample.jpg'"
+            />
+            <!-- On-Screen Overlays -->
+            <div class="absolute bottom-2.5 left-3 px-2.5 py-0.5 rounded bg-black/60 backdrop-blur-sm text-xs font-sans text-slate-200 border border-white/10">
+              <span id="overlay-cam-tag">CAM 01 - Platform Entry</span>
+            </div>
+            <div class="absolute bottom-2.5 right-3 px-2.5 py-0.5 rounded bg-black/60 backdrop-blur-sm text-xs font-sans text-slate-200 border border-white/10">
+              <span id="overlay-cam-time">10-09-2025 15:24:17</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Hero KPI Cards (2x2 Grid) (5 Cols) -->
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+
+          <!-- Card 1: Total People Detected (Exact Horizontal Layout) -->
+          <div class="cg-box p-4 flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-full badge-circle-blue flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-xs text-[#8c9bb4] font-medium leading-tight">Total People Detected</div>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span class="text-3xl font-extrabold text-white tracking-tight leading-none" id="metric-people-count">186</span>
+                <span class="text-xs font-semibold text-[#10b981] flex items-center">&uarr; +12%</span>
+              </div>
+              <div class="text-[11px] text-[#8c9bb4] mt-1">vs. last 5 minutes</div>
+            </div>
+          </div>
+
+          <!-- Card 2: Crowd Density (Exact Horizontal Layout + Orange Bar) -->
+          <div class="cg-box p-4 flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-full badge-circle-orange flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-xs text-[#8c9bb4] font-medium leading-tight">Crowd Density</div>
+              <div class="text-2xl font-extrabold text-[#ff7a50] mt-0.5 leading-tight" id="metric-density-level">High</div>
+              <div class="text-xs text-[#cbd5e1] font-medium mt-0.5" id="metric-density-sub">3.2 people/m²</div>
+              <div class="w-full bg-[#1b2537] rounded-full h-1.5 mt-1.5 overflow-hidden">
+                <div id="density-bar" class="bg-[#ff7a50] h-full rounded-full transition-all duration-300" style="width: 70%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Risk Level (Exact Layout with Shield & Alert Triangle) -->
+          <div class="cg-box p-4 flex items-start gap-3.5">
+            <div class="flex flex-col items-center gap-2 shrink-0">
+              <div class="w-12 h-12 rounded-full badge-circle-red flex items-center justify-center">
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 10-2 0v3a1 1 0 102 0V7z" clip-rule="evenodd"/></svg>
+              </div>
+              <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-xs text-[#8c9bb4] font-medium leading-tight">Risk Level</div>
+              <div class="text-2xl font-extrabold text-[#ff7a50] mt-0.5 leading-tight" id="metric-risk-level">Warning</div>
+              <div class="text-xs text-[#8c9bb4] mt-1 leading-snug" id="metric-risk-desc">
+                Increased crowd density<br>detected
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Crowd Movement (Exact Layout with Chevrons) -->
+          <div class="cg-box p-4 flex items-start gap-3.5">
+            <div class="w-12 h-12 rounded-full badge-circle-cyan flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 6.5 1.5z"/></svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-xs text-[#8c9bb4] font-medium leading-tight">Crowd Movement</div>
+              <div class="text-[15px] font-bold text-[#38bdf8] mt-0.5 truncate leading-tight" id="metric-movement-direction">Towards East Gate</div>
+              <div class="text-xs text-[#8c9bb4] mt-1" id="metric-movement-speed">Avg. Speed: 1.4 m/s</div>
+              <div class="flex items-center text-[#38bdf8] font-black text-xl tracking-tighter opacity-80 mt-1 select-none">
+                <span class="opacity-30">&gt;</span><span class="opacity-60">&gt;</span><span class="opacity-100">&gt;</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── Middle Section: 3 Equal Width Cards ────────────────── -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5" id="analytics-section">
+
+        <!-- Card 1: Density Trend (Last 30 Minutes) (4 Cols) -->
+        <div class="md:col-span-4 cg-box p-4 flex flex-col justify-between">
+          <h3 class="text-xs font-semibold text-white tracking-wide">Density Trend (Last 30 Minutes)</h3>
+          <div class="flex items-center gap-2 mt-2">
+            <div class="flex-1 h-36 relative">
+              <canvas id="chart-density-trend"></canvas>
+            </div>
+            <!-- Exact Reference Vertical Legend -->
+            <div class="flex flex-col gap-1.5 text-[11px] text-[#cbd5e1] font-sans pl-2 shrink-0">
+              <span class="flex items-center"><span class="w-2 h-2 rounded-full bg-[#10b981] mr-1.5"></span>Low</span>
+              <span class="flex items-center"><span class="w-2 h-2 rounded-full bg-[#f59e0b] mr-1.5"></span>Medium</span>
+              <span class="flex items-center"><span class="w-2 h-2 rounded-full bg-[#ff7a50] mr-1.5"></span>High</span>
+              <span class="flex items-center"><span class="w-2 h-2 rounded-full bg-[#ef4444] mr-1.5"></span>Critical</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: People Count Bar Chart (4 Cols) -->
+        <div class="md:col-span-4 cg-box p-4 flex flex-col justify-between">
+          <h3 class="text-xs font-semibold text-white tracking-wide">People Count</h3>
+          <div class="h-36 w-full mt-2">
+            <canvas id="chart-people-count"></canvas>
+          </div>
+        </div>
+
+        <!-- Card 3: Alert History (4 Cols) -->
+        <div class="md:col-span-4 cg-box p-4 flex flex-col justify-between" id="alerts-section">
+          <div class="flex items-center justify-between pb-1">
+            <h3 class="text-xs font-semibold text-white tracking-wide">Alert History</h3>
+            <a href="/api/alerts/export" class="text-xs text-[#38bdf8] hover:underline font-medium transition">View All</a>
+          </div>
+          <div class="space-y-2.5 mt-2 overflow-y-auto max-h-36 pr-1" id="alert-history-list">
+            <!-- Alert Item 1 -->
+            <div class="flex items-start justify-between text-xs">
+              <div class="flex items-start space-x-2.5">
+                <span class="text-[#ef4444] font-bold text-sm leading-none">&#9650;</span>
+                <div>
+                  <div class="font-medium text-white leading-tight">High crowd density detected</div>
+                  <div class="text-[11px] text-[#8c9bb4] mt-0.5">Main Entrance (Cam 01)</div>
+                </div>
+              </div>
+              <span class="text-[11px] text-[#8c9bb4]">03:22 PM</span>
+            </div>
+            <!-- Alert Item 2 -->
+            <div class="flex items-start justify-between text-xs">
+              <div class="flex items-start space-x-2.5">
+                <span class="text-[#f59e0b] font-bold text-sm leading-none">&#9650;</span>
+                <div>
+                  <div class="font-medium text-white leading-tight">Unusual movement pattern</div>
+                  <div class="text-[11px] text-[#8c9bb4] mt-0.5">East Gate (Cam 03)</div>
+                </div>
+              </div>
+              <span class="text-[11px] text-[#8c9bb4]">03:18 PM</span>
+            </div>
+            <!-- Alert Item 3 -->
+            <div class="flex items-start justify-between text-xs">
+              <div class="flex items-start space-x-2.5">
+                <span class="text-[#f59e0b] font-bold text-sm leading-none">&#9650;</span>
+                <div>
+                  <div class="font-medium text-white leading-tight">Crowd flow increased</div>
+                  <div class="text-[11px] text-[#8c9bb4] mt-0.5">Platform 2 (Cam 02)</div>
+                </div>
+              </div>
+              <span class="text-[11px] text-[#8c9bb4]">03:15 PM</span>
+            </div>
+            <!-- Alert Item 4 -->
+            <div class="flex items-start justify-between text-xs">
+              <div class="flex items-start space-x-2.5">
+                <span class="text-[#38bdf8] font-bold text-sm leading-none">&#9432;</span>
+                <div>
+                  <div class="font-medium text-white leading-tight">Normal conditions restored</div>
+                  <div class="text-[11px] text-[#8c9bb4] mt-0.5">North Exit (Cam 04)</div>
+                </div>
+              </div>
+              <span class="text-[11px] text-[#8c9bb4]">03:10 PM</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── Bottom Section: Camera Status (Left) + Recent Snapshots (Right) -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+
+        <!-- Camera Status (6 Cols) -->
+        <div class="md:col-span-6 cg-box p-4">
+          <div class="flex items-center justify-between pb-2">
+            <h3 class="text-xs font-semibold text-white tracking-wide">Camera Status</h3>
+            <button id="btn-manage-cams" class="text-xs text-[#38bdf8] hover:underline font-medium transition">View All</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-1.5">
+            <!-- Cam 01 -->
+            <div class="cam-select-card p-2 rounded-lg bg-[#091120] border border-[#16253e] hover:border-blue-500 cursor-pointer transition" data-cam="0" data-name="Main Entrance">
+              <div class="text-xs font-bold text-white leading-tight">Cam 01</div>
+              <div class="text-[11px] text-[#8c9bb4] truncate leading-tight mt-0.5">Main Entrance</div>
+              <div class="w-full aspect-[16/10] rounded mt-2 overflow-hidden bg-black">
+                <img src="/static/img/cam1.jpg" class="w-full h-full object-cover" alt="Cam 01" />
+              </div>
+              <div class="mt-2 flex items-center text-xs text-[#10b981] font-medium">
+                <span class="w-2 h-2 rounded-full bg-[#10b981] mr-1.5"></span> Online
+              </div>
+            </div>
+            <!-- Cam 02 -->
+            <div class="cam-select-card p-2 rounded-lg bg-[#091120] border border-[#16253e] hover:border-blue-500 cursor-pointer transition" data-cam="demo" data-name="Platform 2">
+              <div class="text-xs font-bold text-white leading-tight">Cam 02</div>
+              <div class="text-[11px] text-[#8c9bb4] truncate leading-tight mt-0.5">Platform 2</div>
+              <div class="w-full aspect-[16/10] rounded mt-2 overflow-hidden bg-black">
+                <img src="/static/img/cam2.jpg" class="w-full h-full object-cover" alt="Cam 02" />
+              </div>
+              <div class="mt-2 flex items-center text-xs text-[#10b981] font-medium">
+                <span class="w-2 h-2 rounded-full bg-[#10b981] mr-1.5"></span> Online
+              </div>
+            </div>
+            <!-- Cam 03 -->
+            <div class="cam-select-card p-2 rounded-lg bg-[#091120] border border-[#16253e] hover:border-blue-500 cursor-pointer transition" data-cam="1" data-name="East Gate">
+              <div class="text-xs font-bold text-white leading-tight">Cam 03</div>
+              <div class="text-[11px] text-[#8c9bb4] truncate leading-tight mt-0.5">East Gate</div>
+              <div class="w-full aspect-[16/10] rounded mt-2 overflow-hidden bg-black">
+                <img src="/static/img/cam3.jpg" class="w-full h-full object-cover" alt="Cam 03" />
+              </div>
+              <div class="mt-2 flex items-center text-xs text-[#10b981] font-medium">
+                <span class="w-2 h-2 rounded-full bg-[#10b981] mr-1.5"></span> Online
+              </div>
+            </div>
+            <!-- Cam 04 -->
+            <div class="cam-select-card p-2 rounded-lg bg-[#091120] border border-[#16253e] hover:border-blue-500 cursor-pointer transition" data-cam="rtsp" data-name="North Exit">
+              <div class="text-xs font-bold text-white leading-tight">Cam 04</div>
+              <div class="text-[11px] text-[#8c9bb4] truncate leading-tight mt-0.5">North Exit</div>
+              <div class="w-full aspect-[16/10] rounded mt-2 overflow-hidden bg-black">
+                <img src="/static/img/cam4.jpg" class="w-full h-full object-cover" alt="Cam 04" />
+              </div>
+              <div class="mt-2 flex items-center text-xs text-[#10b981] font-medium">
+                <span class="w-2 h-2 rounded-full bg-[#10b981] mr-1.5"></span> Online
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Snapshots (Anomaly Detected) (6 Cols) -->
+        <div class="md:col-span-6 cg-box p-4">
+          <div class="flex items-center justify-between pb-2">
+            <h3 class="text-xs font-semibold text-white tracking-wide">Recent Snapshots (Anomaly Detected)</h3>
+            <span class="text-xs text-[#38bdf8] hover:underline cursor-pointer font-medium" id="btn-refresh-snaps">View All</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5 mt-1.5" id="snapshots-grid">
+            <!-- Anomaly Snapshot 1 -->
+            <div class="rounded-lg overflow-hidden bg-[#091120] border border-[#16253e]">
+              <div class="w-full aspect-[16/10] bg-black flex items-center justify-center overflow-hidden">
+                <img src="/static/img/snap1.jpg" class="w-full h-full object-cover" alt="Snapshot 1" />
+              </div>
+              <div class="p-2">
+                <div class="text-[11px] text-[#ef4444]/90">03:22 PM</div>
+                <div class="text-xs font-bold text-[#ef4444] mt-0.5">High Density</div>
+              </div>
+            </div>
+            <!-- Anomaly Snapshot 2 -->
+            <div class="rounded-lg overflow-hidden bg-[#091120] border border-[#16253e]">
+              <div class="w-full aspect-[16/10] bg-black flex items-center justify-center overflow-hidden">
+                <img src="/static/img/snap2.jpg" class="w-full h-full object-cover" alt="Snapshot 2" />
+              </div>
+              <div class="p-2">
+                <div class="text-[11px] text-[#f59e0b]/90">03:18 PM</div>
+                <div class="text-xs font-bold text-[#f59e0b] mt-0.5">Unusual Movement</div>
+              </div>
+            </div>
+            <!-- Anomaly Snapshot 3 -->
+            <div class="rounded-lg overflow-hidden bg-[#091120] border border-[#16253e]">
+              <div class="w-full aspect-[16/10] bg-black flex items-center justify-center overflow-hidden">
+                <img src="/static/img/snap3.jpg" class="w-full h-full object-cover" alt="Snapshot 3" />
+              </div>
+              <div class="p-2">
+                <div class="text-[11px] text-[#ff7a50]/90">03:15 PM</div>
+                <div class="text-xs font-bold text-[#ff7a50] mt-0.5">Congestion</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ── Settings & Stream Modal ──────────────────────────────── -->
+  <div id="settings-modal" class="fixed inset-0 z-50 flex items-center justify-center modal-backdrop hidden p-4">
+    <div class="bg-[#0c1527] border border-[#16253e] rounded-xl max-w-lg w-full p-6 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-sm font-bold text-white uppercase tracking-wider">CrowdGuard AI — Settings &amp; Sources</h3>
+        <button id="btn-close-settings" class="text-slate-400 hover:text-white text-lg font-bold">&times;</button>
+      </div>
+
+      <!-- Quick Toggles -->
+      <div class="space-y-2">
+        <label class="text-xs font-semibold text-slate-300 uppercase">Vision Overlays</label>
+        <div class="flex gap-2">
+          <button id="modal-toggle-heatmap" class="px-3 py-1.5 rounded bg-slate-800 text-xs text-slate-300 border border-slate-700">Heatmap Overlay</button>
+          <button id="modal-toggle-vectors" class="px-3 py-1.5 rounded bg-blue-600/30 text-xs text-blue-300 border border-blue-500/40">Flow Vectors</button>
+          <button id="modal-toggle-boxes" class="px-3 py-1.5 rounded bg-emerald-600/30 text-xs text-emerald-300 border border-emerald-500/40">Bounding Boxes</button>
+        </div>
+      </div>
+
+      <!-- Video Source Selection -->
+      <div class="space-y-3 pt-2 border-t border-slate-800">
+        <label class="text-xs font-semibold text-slate-300 uppercase">Input Video Source</label>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <button id="btn-modal-cam0" class="p-2 rounded bg-blue-600/30 border border-blue-500/40 text-blue-300 font-medium hover:bg-blue-600/40">
+            Webcam (Index 0)
+          </button>
+          <button id="btn-modal-demo" class="p-2 rounded bg-purple-950/50 border border-purple-600/40 text-purple-300 font-medium hover:bg-purple-900/50">
+            Synthetic Demo Stream
+          </button>
+        </div>
+
+        <!-- Video Upload Form -->
+        <form id="form-upload" class="pt-2 border-t border-slate-800">
+          <label class="text-xs text-slate-400 block mb-1">Upload Video File (MP4, AVI, MOV)</label>
+          <div class="flex gap-2">
+            <input id="file-input" type="file" accept="video/*" class="text-xs text-slate-400 file:mr-2 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-xs file:bg-slate-800 file:text-cyan-300 cursor-pointer w-full" />
+            <button type="submit" class="px-3 py-1 bg-blue-600 hover:bg-blue-500 text-white rounded text-xs shrink-0 font-medium">Upload</button>
+          </div>
+        </form>
+
+        <!-- RTSP URL Form -->
+        <form id="form-rtsp" class="pt-2 border-t border-slate-800">
+          <label class="text-xs text-slate-400 block mb-1">CCTV / RTSP Stream URL</label>
+          <div class="flex gap-2">
+            <input id="input-rtsp-url" type="text" placeholder="rtsp://user:pass@host:554/live" class="flex-1 bg-slate-900 border border-slate-700 rounded px-2.5 py-1 text-xs text-white" />
+            <button type="submit" class="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded text-xs shrink-0">Connect</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Detection Parameters -->
+      <div class="space-y-3 pt-3 border-t border-slate-800">
+        <label class="text-xs font-semibold text-slate-300 uppercase">Detection Parameters</label>
+        <div>
+          <div class="flex justify-between text-xs text-slate-400 mb-1">
+            <span>Confidence Threshold</span>
+            <span id="val-conf" class="font-mono text-cyan-400 font-bold">50%</span>
+          </div>
+          <input id="slider-conf" type="range" min="0.10" max="0.95" step="0.05" value="0.50" class="w-full cursor-pointer h-1.5 bg-slate-800 rounded accent-blue-600" />
+        </div>
+        <div>
+          <div class="flex justify-between text-xs text-slate-400 mb-1">
+            <span>IoU Association Threshold</span>
+            <span id="val-iou" class="font-mono text-cyan-400 font-bold">30%</span>
+          </div>
+          <input id="slider-iou" type="range" min="0.10" max="0.80" step="0.05" value="0.30" class="w-full cursor-pointer h-1.5 bg-slate-800 rounded accent-blue-600" />
+        </div>
+      </div>
+
+      <div class="text-right pt-2 border-t border-slate-800">
+        <button id="btn-save-settings" class="px-4 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded text-xs font-semibold">Save &amp; Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

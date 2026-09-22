@@ -1,0 +1,144 @@
+/* CrowdGuard AI — Exact Reference Visual Design Stylesheet */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-app: #060b17;
+  --bg-sidebar: #07101c;
+  --bg-header: #08111f;
+  --bg-card: #0c1527;
+  --bg-card-inner: #091120;
+  
+  --border-card: #16253e;
+  --border-subtle: #121e33;
+  --border-active: #1d5ec9;
+
+  --color-blue: #1d5ec9;
+  --color-blue-active: #1a56b3;
+  --color-cyan: #38bdf8;
+  --color-orange: #ff7a50;
+  --color-red: #ef4444;
+  --color-amber: #f59e0b;
+  --color-green: #10b981;
+
+  --text-white: #ffffff;
+  --text-muted: #8c9bb4;
+  --text-dim: #50617a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: #f1f5f9;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Exact Dashboard Cards */
+.cg-box {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.5);
+}
+
+/* Sidebar Nav */
+.side-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #8c9bb4;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.side-item:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.side-item.active {
+  background-color: var(--color-blue-active);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(26, 86, 179, 0.35);
+}
+
+/* Circular Badges */
+.badge-circle-blue {
+  background-color: #0c2447;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  color: #38bdf8;
+}
+
+.badge-circle-orange {
+  background-color: #3b2216;
+  border: 1px solid rgba(255, 122, 80, 0.25);
+  color: #ff7a50;
+}
+
+.badge-circle-red {
+  background-color: #3a1a24;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #ff5c5c;
+}
+
+.badge-circle-cyan {
+  background-color: #0a2944;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: #38bdf8;
+}
+
+/* Glowing Live Dot */
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #10b981;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 8px #10b981;
+  animation: pulse-dot 1.8s infinite;
+}
+
+@keyframes pulse-dot {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 1; box-shadow: 0 0 12px #10b981; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-app);
+}
+::-webkit-scrollbar-thumb {
+  background: #19273f;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #253b60;
+}
+
+/* Modal */
+.modal-backdrop {
+  background: rgba(3, 7, 18, 0.85);
+  backdrop-filter: blur(8px);
+}
