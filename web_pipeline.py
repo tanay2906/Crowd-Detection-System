@@ -27,6 +27,7 @@ from core.hazard_predictor import HazardPredictor
 from core.motion import CrowdMotionAnalyzer
 from core.tracker import PersonTracker, TrackedPerson
 from core.video_capture import VideoCapture
+from core.database import db
 from utils.logger import setup_logger
 
 logger = setup_logger(__name__)
@@ -462,6 +463,33 @@ class WebPipelineManager:
                     }
                 )
                 self._last_hist_t = time.time()
+
+                # Periodic database telemetry logging (every ~10 seconds)
+                if not hasattr(self, "_last_db_t") or (time.time() - self._last_db_t) >= 10.0:
+                    self._last_db_t = time.time()
+                    try:
+                        db.log_telemetry(
+                            camera_name=str(self.current_source_name),
+                            count=len(detections),
+                            density_level=density_info["density_level"],
+                            peak_density=density_info["peak_density"],
+                            risk=hazard_info["hazard_score"],
+                            hazard_level=hazard_info["hazard_level"],
+                            speed=motion_info["mean_speed"],
+                            running=motion_info["running_count"],
+                        )
+                        if hazard_info["hazard_level"] in ("WARNING", "CRITICAL"):
+                            db.add_alert(
+                                camera_name=str(self.current_source_name),
+                                alert_type=density_info["density_level"],
+                                severity=hazard_info["hazard_level"],
+                                message=hazard_info["status_description"],
+                                people_count=len(detections),
+                                density_level=density_info["density_level"],
+                                risk_score=hazard_info["hazard_score"],
+                            )
+                    except Exception as e:
+                        logger.debug("DB log error: %s", e)
 
             # Store state safely
             with self._lock:

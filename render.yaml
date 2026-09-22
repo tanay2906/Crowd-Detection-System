@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: crowdguard-ai
+    env: docker
+    dockerfilePath: Dockerfile
+    plan: free
+    region: oregon
+    healthCheckPath: /api/stats
+    autoDeploy: true

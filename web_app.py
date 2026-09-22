@@ -25,6 +25,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE_DIR)
 
 from web_pipeline import WebPipelineManager
+from core.database import db
 from utils.logger import setup_logger
 
 logger = setup_logger(__name__)
@@ -232,6 +233,32 @@ def export_alerts_csv():
         media_type="text/csv",
         headers={"Content-Disposition": "attachment; filename=hazard_incident_report.csv"},
     )
+
+
+# ── Database Operations & Query APIs ─────────────────────────────
+
+@app.get("/api/db/cameras")
+def get_db_cameras():
+    """Retrieve all monitored camera stations from SQLite database."""
+    return {"cameras": db.get_cameras()}
+
+
+@app.get("/api/db/alerts")
+def get_db_alerts(limit: int = 20):
+    """Retrieve security and crowd hazard alert logs from SQLite database."""
+    return {"alerts": db.get_recent_alerts(limit=limit)}
+
+
+@app.get("/api/db/telemetry")
+def get_db_telemetry(limit: int = 50, camera_name: Optional[str] = None):
+    """Retrieve time-series density and hazard metrics from SQLite database."""
+    return {"telemetry": db.get_recent_telemetry(camera_name=camera_name, limit=limit)}
+
+
+@app.get("/api/db/settings")
+def get_db_settings():
+    """Retrieve persistent system thresholds and vision options."""
+    return {"settings": db.get_settings()}
 
 
 # ── WebSocket Telemetry ──────────────────────────────────────────

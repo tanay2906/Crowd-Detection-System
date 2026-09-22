@@ -68,11 +68,53 @@ python -m pytest tests/ -v
 
 ---
 
+## Database Architecture (SQLite / PostgreSQL)
+
+CrowdGuard AI features an embedded high-concurrency database layer with **WAL mode (Write-Ahead Logging)** that stores:
+- **Registered Cameras**: Station IDs, locations, stream sources, resolutions, and online status.
+- **Incident Alerts**: Historical and real-time critical & warning events with timestamps and snapshot links.
+- **Crowd Telemetry**: Time-series density, speed, running counts, and composite risk indices.
+- **System Settings**: Persistent detection confidence, IoU thresholds, and alarm triggers.
+
+### Database API Endpoints
+- `GET /api/db/cameras` — List monitored camera feeds.
+- `GET /api/db/alerts` — Retrieve logged safety alerts.
+- `GET /api/db/telemetry` — Query time-series telemetry metrics.
+- `GET /api/db/settings` — Query persistent system parameters.
+
+---
+
+## Cloud Deployment Guide
+
+### Option 1: One-Click Deploy to Render
+1. Push this repository to GitHub.
+2. Sign in to [Render.com](https://render.com) and click **New > Blueprint**.
+3. Connect your repository `tanay2906/Crowd-Detection-System`.
+4. Render will automatically detect `render.yaml` and deploy the Dockerized web service.
+
+### Option 2: Deploy with Docker / Docker Compose
+
+```bash
+# Build and launch with Docker Compose
+docker compose up --build -d
+
+# Check running status
+docker compose ps
+```
+
+The service will be live on `http://localhost:8000`.
+
+### Option 3: Deploy to Railway / Koyeb / Fly.io
+This repository includes a production `Dockerfile` and `Procfile` configured for automated container builds and zero-downtime health checks.
+
+---
+
 ## Project Structure
 
 ```
 Crowd-Detection-System/
 ├── core/
+│   ├── database.py          # SQLite/PostgreSQL database engine & schemas
 │   ├── density.py           # Gaussian KDE crowd density estimator & heatmaps
 │   ├── detector.py          # YOLOv8 human detector with crowd filtering
 │   ├── hazard_predictor.py  # Isolation Forest anomaly engine & risk index

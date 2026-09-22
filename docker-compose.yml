@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  crowdguard:
+    build: .
+    container_name: crowdguard-ai
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+    volumes:
+      - ./crowdvision.db:/app/crowdvision.db
+      - ./screenshots:/app/screenshots
+      - ./uploads:/app/uploads
